@@ -62,7 +62,7 @@ resource "aws_security_group_rule" "bastion_my_public_ip" {
   from_port         = 22
   to_port           = 22
   protocol          = "tcp"
-  cidr_blocks = ["3.237.177.111/32"]
+  cidr_blocks = ["${chomp(data.http.my_public_ip.response_body)}/32"]
   #source_security_group_id = local.vpn_sg_id
   security_group_id = local.bastion_sg_id
 }
@@ -102,6 +102,6 @@ resource "aws_security_group_rule" "eks_node_vpc" {
   to_port           = 0
   protocol          = "-1" # All traffic
   cidr_blocks = ["10.0.0.0/16"]
-  security_group_id = local.eks_control_plane_sg_id
+  security_group_id = local.eks_node_sg_id
 }
 
